@@ -102,11 +102,11 @@ export default function LockScreen({ countdown, nowMs, syncStatus }) {
           <Clock className="h-3.5 w-3.5 text-[#77BDB9]" aria-hidden="true" />
           <span>
             PKT {pktClock || 'Asia/Karachi'} ·{' '}
-            {syncStatus === 'synced'
+            {syncStatus === 'live'
+              ? 'Live PKT time'
+              : syncStatus === 'synced'
               ? 'Network time verified'
-              : syncStatus === 'syncing'
-              ? 'Synchronizing PKT...'
-              : 'Device clock fallback'}
+              : 'Device clock'}
           </span>
         </div>
       </motion.div>
