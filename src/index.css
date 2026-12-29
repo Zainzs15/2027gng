@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-navy: #090D1C;
+  --color-almost-black: #080910;
+  --color-royal-blue: #111A33;
+  --color-champagne-gold: #E7C98B;
+  --color-soft-gold: #D8B77B;
+  --color-warm-ivory: #FFF7E8;
+  --color-muted-teal: #77BDB9;
+  --color-subtle-violet: #8D83C7;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-label: "Space Grotesk", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #080910;
+    color: #FFF7E8;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 0%, #111A33 0%, #090D1C 45%, #080910 100%);
+    min-height: 100vh;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080910;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(231, 201, 139, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(231, 201, 139, 0.45);
+}
+
+/* Premium paper texture for the friendship letter */
+.letter-paper {
+  background-color: #FAF3E6;
+  background-image:
+    radial-gradient(rgba(216, 183, 123, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(246, 236, 217, 0.4) 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* Subtle glass surface */
+.midnight-glass {
+  background: linear-gradient(145deg, rgba(17, 26, 51, 0.62), rgba(9, 13, 28, 0.78));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Gold shimmer text gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF7E8 0%, #E7C98B 45%, #D8B77B 75%, #FFF7E8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none;
+  }
+}
